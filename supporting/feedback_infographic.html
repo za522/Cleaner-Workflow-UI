@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAVape Cleanup Planner Feedback Infographic</title>
+  <style>
+    :root {
+      --ink: oklch(18% 0.018 95);
+      --muted: oklch(50% 0.018 95);
+      --paper: oklch(99.2% 0.003 95);
+      --panel: oklch(98.3% 0.004 95);
+      --line: oklch(79% 0.012 95);
+      --magenta: oklch(67% 0.25 337);
+      --lime: oklch(84% 0.16 124);
+      --lime-soft: oklch(90% 0.07 124);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: oklch(99.2% 0.003 95);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    .infographic {
+      width: 1500px;
+      min-height: 760px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px oklch(20% 0.025 95 / 0.12);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      padding: 42px 52px 34px;
+      background: var(--paper);
+      border-bottom: 2px solid var(--line);
+      color: var(--ink);
+    }
+
+    .title-lockup {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .uv-mark {
+      position: relative;
+      flex: 0 0 auto;
+      width: 86px;
+      height: 86px;
+    }
+
+    .uv-mark::before {
+      content: "";
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      left: 13px;
+      top: 13px;
+      background: var(--lime);
+      border-radius: 3px;
+    }
+
+    .uv-badge {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: oklch(13% 0.01 95);
+      color: var(--paper);
+      border-radius: 4px;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      color: var(--magenta);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 66px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      font-size: 29px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .sample {
+      text-align: right;
+      font-weight: 900;
+      font-size: 25px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .sample span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--magenta);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      padding: 0 52px;
+    }
+
+    .metric {
+      min-height: 154px;
+      padding: 22px 24px 20px;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .qid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .role {
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      padding: 3px 7px;
+      border-radius: 2px;
+      background: var(--lime-soft);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .percent {
+      margin-top: 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 54px;
+      line-height: 0.9;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    .label {
+      margin-top: 13px;
+      font-size: 16px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .explain {
+      margin-top: 9px;
+      font-size: 13px;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    .friction {
+      margin: 26px 52px 22px;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      align-items: center;
+      border-top: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+      background: transparent;
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .friction-label {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: oklch(13% 0.01 95);
+      color: var(--paper);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .friction-text {
+      padding: 15px 22px;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .note {
+      padding: 0 52px 28px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+    }
+
+    [contenteditable="true"]:focus {
+      box-shadow: 0 0 0 2px var(--magenta);
+      border-radius: 4px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: var(--paper);
+      }
+
+      .infographic {
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <figure class="infographic" aria-label="UAVape Cleanup Planner stakeholder feedback infographic">
+    <div class="header">
+      <div class="title-lockup">
+        <div class="uv-mark" aria-hidden="true">
+          <div class="uv-badge">UV</div>
+        </div>
+        <div>
+          <p class="eyebrow" contenteditable="true">Cleanup planner</p>
+          <h1 contenteditable="true">Stakeholder feedback</h1>
+          <p class="subtitle" contenteditable="true">Prototype walkthrough response from frontline cleanup stakeholders.</p>
+        </div>
+      </div>
+      <div class="sample" contenteditable="true">n = 11<span>7 volunteers, 4 operatives</span></div>
+    </div>
+
+    <div class="grid">
+      <section class="metric primary">
+        <div>
+          <div class="qid">Q1 <span class="role">Cleaner</span></div>
+          <div class="percent" contenteditable="true">82%</div>
+          <div class="label" contenteditable="true">Evidence crop usefulness</div>
+        </div>
+        <div class="explain" contenteditable="true">Image evidence helped clarify what item needed to be collected.</div>
+      </section>
+
+      <section class="metric primary">
+        <div>
+          <div class="qid">Q2 <span class="role">Cleaner</span></div>
+          <div class="percent" contenteditable="true">82%</div>
+          <div class="label" contenteditable="true">Map point usefulness</div>
+        </div>
+        <div class="explain" contenteditable="true">Spatial markers helped translate detections into searchable locations.</div>
+      </section>
+
+      <section class="metric">
+        <div>
+          <div class="qid">Q3 <span class="role">Both</span></div>
+          <div class="percent" contenteditable="true">45%</div>
+          <div class="label" contenteditable="true">Confidence score usefulness</div>
+        </div>
+        <div class="explain" contenteditable="true">5/11 agreed that confidence scores helped judge whether a detection should be trusted or reviewed.</div>
+      </section>
+
+      <section class="metric primary">
+        <div>
+          <div class="qid">Q4 <span class="role">Both</span></div>
+          <div class="percent" contenteditable="true">100%</div>
+          <div class="label" contenteditable="true">Hazard label usefulness</div>
+        </div>
+        <div class="explain" contenteditable="true">11/11 agreed that marking vapes as hazardous micro-WEEE made the task feel different from ordinary litter.</div>
+      </section>
+
+      <section class="metric">
+        <div>
+          <div class="qid">Q5 <span class="role">Supervisor</span></div>
+          <div class="percent" contenteditable="true">55%</div>
+          <div class="label" contenteditable="true">Supervisor prioritisation</div>
+        </div>
+        <div class="explain" contenteditable="true">6/11 agreed that the dashboard made it clearer which detections required attention first.</div>
+      </section>
+
+      <section class="metric">
+        <div>
+          <div class="qid">Q6 <span class="role">Supervisor</span></div>
+          <div class="percent" contenteditable="true">45%</div>
+          <div class="label" contenteditable="true">Task-to-job conversion</div>
+        </div>
+        <div class="explain" contenteditable="true">5/11 agreed that the task queue made it easier for a supervisor to turn detections into cleanup jobs.</div>
+      </section>
+
+      <section class="metric">
+        <div>
+          <div class="qid">Q7 <span class="role">Cleaner</span></div>
+          <div class="percent" contenteditable="true">100%</div>
+          <div class="label" contenteditable="true">Cleaner phone usability</div>
+        </div>
+        <div class="explain" contenteditable="true">11/11 agreed that the phone task view was simple enough to understand during fieldwork.</div>
+      </section>
+
+      <section class="metric primary">
+        <div>
+          <div class="qid">Q8 <span class="role">Cleaner</span></div>
+          <div class="percent" contenteditable="true">91%</div>
+          <div class="label" contenteditable="true">Status outcome reporting</div>
+        </div>
+        <div class="explain" contenteditable="true">Status updates were seen as useful for recording cleanup progress.</div>
+      </section>
+
+      <section class="metric primary">
+        <div>
+          <div class="qid">Q9 <span class="role">Both</span></div>
+          <div class="percent" contenteditable="true">91%</div>
+          <div class="label" contenteditable="true">Overall task clarity</div>
+        </div>
+        <div class="explain" contenteditable="true">The workflow improved perceived task clarity and hazard visibility.</div>
+      </section>
+    </div>
+
+    <div class="friction">
+      <div class="friction-label" contenteditable="true">Q10<br>Field friction</div>
+      <div class="friction-text" contenteditable="true">Main practical barrier: mobile interaction can be cumbersome during cleanup work, especially while wearing thick safety gloves.</div>
+    </div>
+
+    <figcaption class="note" contenteditable="true">
+      Positive response means agree/strongly agree for Likert items, or yes for the overall clarity item.
+    </figcaption>
+  </figure>
+</body>
+</html>
