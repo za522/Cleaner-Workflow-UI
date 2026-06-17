@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cleaner Mobile Tasks · UAVape</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../assets/uavape.css?v=plain-copy-4">
+  <style>
+    body.cleaner-mobile-standalone .cleaner-mobile-stage {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      align-items: start;
+      min-height: calc(100vh - 170px);
+    }
+
+    body.cleaner-mobile-standalone .phone-wrap {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 10px 0 30px;
+    }
+
+    body.cleaner-mobile-standalone .phone {
+      width: min(384px, calc((100vh - 148px) * 0.4729), calc(100vw - 48px));
+      max-width: 384px;
+      min-height: 0;
+      aspect-ratio: 384 / 812;
+      display: grid;
+      grid-template-rows: 42px 32px minmax(0, 1fr);
+      border-radius: 46px;
+    }
+
+    body.cleaner-mobile-standalone .phone-status {
+      padding: 0 24px;
+    }
+
+    body.cleaner-mobile-standalone .dynamic-island {
+      margin: -18px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    body.cleaner-mobile-standalone .mobile-screen {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 18px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    body.cleaner-mobile-standalone .mobile-screen::-webkit-scrollbar { width: 6px; }
+    body.cleaner-mobile-standalone .mobile-screen::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    body.cleaner-mobile-standalone .mobile-screen h2 {
+      font-size: 25px;
+      line-height: 1.06;
+    }
+
+    .mobile-view-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-view-toggle .chip {
+      width: 100%;
+      min-height: 40px;
+      font-weight: 700;
+    }
+
+    .mobile-map-panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mobile-map-shell {
+      position: relative;
+      min-height: 206px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--map);
+    }
+
+    .mobile-map-shell .leaflet-map {
+      min-height: 206px;
+      height: 206px;
+    }
+
+    .mobile-map-summary {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      padding: 14px;
+    }
+
+    .mobile-map-summary .section-head {
+      margin-bottom: 12px;
+    }
+
+    .mobile-map-summary .evidence-thumb {
+      width: 100%;
+      height: 110px;
+      margin-bottom: 12px;
+    }
+
+    .task-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .task-card-link {
+      display: block;
+      color: inherit;
+    }
+
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 170ms var(--ease), border-color 170ms var(--ease), box-shadow 170ms var(--ease);
+    }
+
+    .task-card-link:hover .task-card,
+    .task-card-link:focus-visible .task-card {
+      transform: translateY(-1px);
+      border-color: var(--fg-strong);
+      box-shadow: 4px 4px 0 oklch(12% 0.006 92 / 0.08);
+    }
+
+    .task-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .task-card h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      line-height: 1.18;
+    }
+
+    .task-card .helper {
+      margin: 0;
+    }
+
+    .task-card-body {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .task-card .evidence-thumb {
+      width: 86px;
+      height: 86px;
+      margin: 0;
+    }
+
+    .task-meta {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .task-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .task-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mini-link {
+      color: var(--fg-strong);
+      font-weight: 720;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 720px) {
+      body.cleaner-mobile-standalone .app-shell { padding: 20px; }
+      body.cleaner-mobile-standalone .topbar { margin-bottom: 18px; }
+      body.cleaner-mobile-standalone .phone { width: min(384px, calc(100vw - 36px)); }
+    }
+  </style>
+</head>
+<body class="cleaner-mobile-standalone">
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup"><div class="brand-mark">UV</div><div><p class="eyebrow">Cleaner job</p><h1>Cleaner phone tasks</h1><p class="subtitle">Assigned cleanup jobs for Team A.</p></div></div>
+      <nav class="nav-pills"><a href="../index.html">Home</a><a href="supervisor-overview.html">Dashboard</a><a href="detection-map.html">Map</a><a href="hotspot-heatmap.html">Hotspots</a><a href="task-queue.html">List</a><a class="active" href="cleaner-mobile-tasks.html">Phone</a><a href="cleaner-feedback.html">Q&amp;A</a></nav>
+    </header>
+    <section class="workspace grid-12 cleaner-mobile-stage">
+      <article class="phone-wrap span-12">
+        <div class="phone" aria-label="Cleaner phone task list prototype">
+          <div class="phone-status"><span>10:39</span><span>Team A</span></div>
+          <div class="dynamic-island"></div>
+          <div class="mobile-screen">
+            <p class="eyebrow">Assigned route</p>
+            <h2 style="margin-bottom:8px">Today's cleanup tasks</h2>
+            <p class="helper" style="margin-bottom:14px">Open a job, check the photo, then record the result.</p>
+
+            <div class="mobile-view-toggle" aria-label="Task view toggle">
+              <button class="chip active" type="button" data-mobile-view="list">List</button>
+              <button class="chip" type="button" data-mobile-view="map">Map</button>
+            </div>
+
+            <section data-mobile-panel="list">
+              <div class="task-stack">
+              <a class="task-card-link" href="cleaner-mobile.html?task=VAPE-042">
+                <article class="task-card">
+                  <div class="task-card-top">
+                    <span class="status s-high">Go first</span>
+                    <span data-task-status="VAPE-042" data-default-status="assigned"></span>
+                  </div>
+                  <div class="task-card-body">
+                    <div class="evidence-thumb"><img class="evidence-img" src="../mpnjucyr-Screenshot-2026-05-27-at-05.11.26.png" alt="VAPE-042 evidence"></div>
+                    <div>
+                      <h3>North Quad, near bench 4</h3>
+                      <p class="helper">Likely disposable vape litter beside the paved edge.</p>
+                      <div class="task-meta">
+                        <div class="task-meta-row"><span>Walk time</span><strong>2 min</strong></div>
+                        <div class="task-meta-row"><span>Detection</span><strong>0.87 confidence</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-status-row"><span class="helper mono">VAPE-042</span><span class="mini-link">Open task</span></div>
+                </article>
+              </a>
+
+              <a class="task-card-link" href="cleaner-mobile.html?task=VAPE-039">
+                <article class="task-card">
+                  <div class="task-card-top">
+                    <span class="status s-warn">Next</span>
+                    <span class="status s-neutral">uncollected</span>
+                  </div>
+                  <div class="task-card-body">
+                    <div class="evidence-thumb"><img class="evidence-img" src="../mpnjucza-Screenshot-2026-05-27-at-05.09.55.png" alt="VAPE-039 evidence"></div>
+                    <div>
+                      <h3>Park Entrance, east gate</h3>
+                      <p class="helper">Check the kerb line and path edge near the gate.</p>
+                      <div class="task-meta">
+                        <div class="task-meta-row"><span>Walk time</span><strong>4 min</strong></div>
+                        <div class="task-meta-row"><span>Detection</span><strong>0.91 confidence</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-status-row"><span class="helper mono">VAPE-039</span><span class="mini-link">Open task</span></div>
+                </article>
+              </a>
+
+              <a class="task-card-link" href="cleaner-mobile.html?task=VAPE-028">
+                <article class="task-card">
+                  <div class="task-card-top">
+                    <span class="status s-review">Check</span>
+                    <span class="status s-review">needs review</span>
+                  </div>
+                  <div class="task-card-body">
+                    <div class="evidence-thumb"><img class="evidence-img" src="../mpnjucyv-Screenshot-2026-05-27-at-05.11.08.png" alt="VAPE-028 evidence"></div>
+                    <div>
+                      <h3>Library Steps, service path</h3>
+                      <p class="helper">Low-confidence item that may need extra confirmation on site.</p>
+                      <div class="task-meta">
+                        <div class="task-meta-row"><span>Walk time</span><strong>5 min</strong></div>
+                        <div class="task-meta-row"><span>Detection</span><strong>0.69 confidence</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-status-row"><span class="helper mono">VAPE-028</span><span class="mini-link">Open task</span></div>
+                </article>
+              </a>
+            </div>
+            </section>
+
+            <section class="mobile-map-panel" data-mobile-panel="map" hidden>
+              <div class="mobile-map-shell">
+                <div class="leaflet-map" id="cleaner-mobile-preview-map" data-uavape-map="mobile_preview"></div>
+              </div>
+              <article class="mobile-map-summary" data-selected-detection="VAPE-042">
+                <div class="section-head"><h2 style="margin:0">Selected task</h2><span data-task-status="VAPE-042" data-default-status="assigned"></span></div>
+                <div class="evidence-thumb"><img class="evidence-img" data-selected-evidence src="../mpnjucyr-Screenshot-2026-05-27-at-05.11.26.png" alt="Selected photo proof for VAPE-042"><span class="evidence-caption">photo proof</span></div>
+                <p class="eyebrow" data-selected-id>VAPE-042</p>
+                <p style="margin:0 0 6px"><strong data-selected-location>North Quad, Exhibition Road edge</strong></p>
+                <p class="helper" style="margin-bottom:12px">Score <strong class="mono" data-selected-confidence>0.87</strong><br><span data-selected-updated>10:42 today</span><br>Risk: <span data-selected-hazard>battery-containing vape litter</span></p>
+                <a class="btn primary" style="width:100%" data-open-selected-task href="cleaner-mobile.html?task=VAPE-042">Open selected task</a>
+              </article>
+            </section>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="../assets/uavape.js?v=plain-copy-4"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cleaner Q&A · UAVape</title>
+  <link rel="stylesheet" href="../assets/uavape.css?v=plain-copy-4">
+  <style>
+    .feedback-layout { align-items: start; }
+    .feedback-layout .panel { min-height: 0; }
+    .feedback-intro { display: grid; gap: 14px; margin-bottom: 18px; }
+    .feedback-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); }
+    .feedback-groups { display: grid; gap: 16px; }
+    .feedback-group { border: 1px solid var(--border); border-radius: 3px; background: var(--surface); padding: 18px; display: grid; gap: 14px; }
+    .feedback-group h3 { margin: 0; font-size: 18px; }
+    .question-grid { display: grid; gap: 12px; }
+    .question-card { border: 1px solid var(--border); border-radius: 3px; background: color-mix(in oklch, var(--surface) 86%, var(--bg)); padding: 14px; display: grid; gap: 10px; }
+    .question-card p { margin: 0; }
+    .question-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; }
+    .rating-shell { display: grid; gap: 8px; }
+    .rating-shell input[type="range"] { width: 100%; accent-color: var(--fg-strong); cursor: pointer; }
+    .rating-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+    .rating-labels { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--muted); }
+    .question-card textarea { width: 100%; min-height: 74px; resize: vertical; border: 1px solid var(--border); border-radius: 3px; padding: 10px 12px; background: var(--bg); color: var(--fg-strong); font: inherit; }
+        .feedback-actions { display: grid; gap: 10px; }
+    .feedback-submit-note { min-height: 42px; display: grid; align-items: center; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 3px; color: var(--muted); background: color-mix(in oklch, var(--surface) 82%, var(--bg)); }
+    .feedback-submit-note.show { border-style: solid; border-color: var(--fg-strong); color: var(--fg-strong); background: var(--surface); }
+    .feedback-submit-panel { width: 100%; max-width: 720px; justify-self: center; margin-top: 16px; }
+    .feedback-submit-panel .section-head { justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; text-align: center; }
+    .feedback-submit-panel .feedback-actions,
+    .feedback-submit-panel .feedback-submit-note { width: 100%; max-width: 420px; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup"><div class="brand-mark">UV</div><div><p class="eyebrow">Cleaner evaluation</p><h1>Prototype Q&amp;A</h1><p class="subtitle">Structured walkthrough feedback for the cleanup planner.</p></div></div>
+      <nav class="nav-pills"><a href="../index.html">Home</a><a href="supervisor-overview.html">Dashboard</a><a href="detection-map.html">Map</a><a href="hotspot-heatmap.html">Hotspots</a><a href="task-queue.html">List</a><a href="cleaner-mobile-tasks.html">Phone</a><a class="active" href="cleaner-feedback.html">Q&amp;A</a></nav>
+    </header>
+    <section class="workspace grid-12 feedback-layout">
+      <article class="span-12">
+        <div class="feedback-intro">
+          <div class="feedback-progress">
+            <div>
+              <p class="eyebrow" style="margin-bottom:4px">Questionnaire</p>
+              <strong data-feedback-progress>0 / 10 rated</strong>
+            </div>
+            <span class="status s-neutral" data-feedback-state>In progress</span>
+          </div>
+        </div>
+        <form id="cleaner-feedback-form" class="feedback-groups" data-cleaner-feedback-form>
+          <section class="feedback-group">
+            <div><p class="eyebrow">Q1–Q2 · UI-DR1</p><h3>Evidence and location clarity</h3></div>
+            <div class="question-grid">
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q1</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The evidence crop made the item easy to identify.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q1_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q1_note" placeholder="Optional note"></textarea>
+              </article>
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q2</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The map point made the location clear enough to act on.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q2_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q2_note" placeholder="Optional note"></textarea>
+              </article>
+            </div>
+          </section>
+          <section class="feedback-group">
+            <div><p class="eyebrow">Q3–Q4 · UI-DR1, UI-DR2</p><h3>Trust and hazard identity</h3></div>
+            <div class="question-grid">
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q3</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The confidence score helped me judge whether the sighting was worth checking.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q3_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q3_note" placeholder="Optional note"></textarea>
+              </article>
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q4</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The hazardous micro-WEEE label changed how I judged the task.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q4_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q4_note" placeholder="Optional note"></textarea>
+              </article>
+            </div>
+          </section>
+          <section class="feedback-group">
+            <div><p class="eyebrow">Q5–Q6 · UI-DR3</p><h3>Supervisor prioritisation and tasking</h3></div>
+            <div class="question-grid">
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q5</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The supervisor view made it clear which jobs should be assigned first.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q5_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q5_note" placeholder="Optional note"></textarea>
+              </article>
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q6</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The tasking flow made it easy to turn a sighting into a cleanup job.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q6_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q6_note" placeholder="Optional note"></textarea>
+              </article>
+            </div>
+          </section>
+          <section class="feedback-group">
+            <div><p class="eyebrow">Q7–Q8 · UI-DR3</p><h3>Field usability and status recording</h3></div>
+            <div class="question-grid">
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q7</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The phone view was easy to follow in the field.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q7_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q7_note" placeholder="Optional note"></textarea>
+              </article>
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q8</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The status options matched real cleanup outcomes.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q8_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q8_note" placeholder="Optional note"></textarea>
+              </article>
+            </div>
+          </section>
+          <section class="feedback-group">
+            <div><p class="eyebrow">Q9–Q10 · UI-DR4</p><h3>Overall clarity and practical barrier</h3></div>
+            <div class="question-grid">
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q9</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>This prototype improved task clarity overall.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q9_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q9_note" placeholder="Optional note"></textarea>
+              </article>
+              <article class="question-card" data-feedback-question>
+                <div class="question-meta"><span>Q10</span><span data-feedback-score>0 / 5</span></div>
+                <p><strong>The remaining practical barriers feel manageable.</strong></p>
+                <div class="rating-shell"><input type="range" min="0" max="5" step="1" value="0" name="q10_rating" data-feedback-rating><div class="rating-row"><span data-feedback-label>Not rated</span><span class="mono">1–5</span></div><div class="rating-labels"><span>Strongly disagree</span><span>Strongly agree</span></div></div>
+                <textarea name="q10_note" placeholder="Optional note"></textarea>
+              </article>
+            </div>
+          </section>
+          <section class="feedback-group">
+            <div><p class="eyebrow">Final note</p><h3>Main blocker or suggestion</h3></div>
+            <textarea name="final_barrier" placeholder="What would still block you from using this in practice?" style="width:100%;min-height:120px;resize:vertical;border:1px solid var(--border);border-radius:3px;padding:12px;background:var(--bg);color:var(--fg-strong);font:inherit;"></textarea>
+          </section>
+        </form>
+      </article>
+      <section class="feedback-group feedback-submit-panel span-12">
+            <div class="section-head"><h3>Submit feedback</h3><span class="status s-neutral" data-feedback-state>In progress</span></div>
+            <div class="feedback-actions">
+              <button class="btn primary" type="submit" form="cleaner-feedback-form" data-feedback-submit disabled>Submit answers</button>
+              <button class="btn" type="button" data-feedback-reset>Reset form</button>
+            </div>
+            <div class="feedback-submit-note" data-feedback-confirmation>Rate all 10 questions to enable submit.</div>
+          </section>
+    </section>
+  </main>
+  <script src="../assets/uavape.js?v=plain-copy-4"></script>
+</body>
+</html>

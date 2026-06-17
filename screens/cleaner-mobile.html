@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cleaner Mobile Task · UAVape</title>
+  <link rel="stylesheet" href="../assets/uavape.css?v=plain-copy-4">
+  <style>
+    body.cleaner-mobile-standalone .cleaner-mobile-stage {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      align-items: start;
+      min-height: calc(100vh - 170px);
+    }
+
+    body.cleaner-mobile-standalone .phone-wrap {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 10px 0 30px;
+    }
+
+    body.cleaner-mobile-standalone .phone {
+      width: min(384px, calc((100vh - 148px) * 0.4729), calc(100vw - 48px));
+      max-width: 384px;
+      min-height: 0;
+      aspect-ratio: 384 / 812;
+      display: grid;
+      grid-template-rows: 42px 32px minmax(0, 1fr);
+      border-radius: 46px;
+    }
+
+    body.cleaner-mobile-standalone .phone-status {
+      padding: 0 24px;
+    }
+
+    body.cleaner-mobile-standalone .dynamic-island {
+      margin: -18px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    body.cleaner-mobile-standalone .mobile-screen {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 18px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    body.cleaner-mobile-standalone .mobile-screen::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    body.cleaner-mobile-standalone .mobile-screen::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    body.cleaner-mobile-standalone .mobile-screen h2 {
+      font-size: 26px;
+      line-height: 1.06;
+    }
+
+    body.cleaner-mobile-standalone .mobile-card {
+      margin-bottom: 12px;
+    }
+
+    body.cleaner-mobile-standalone .mobile-actions {
+      padding-top: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 720px) {
+      body.cleaner-mobile-standalone .app-shell {
+        padding: 20px;
+      }
+
+      body.cleaner-mobile-standalone .topbar {
+        margin-bottom: 18px;
+      }
+
+      body.cleaner-mobile-standalone .phone {
+        width: min(384px, calc(100vw - 36px));
+      }
+    }
+  </style>
+</head>
+<body class="cleaner-mobile-standalone">
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup"><div class="brand-mark">UV</div><div><p class="eyebrow">Cleaner job</p><h1>Cleaner phone task</h1><p class="subtitle">Assigned vape collection task.</p></div></div>
+      <nav class="nav-pills"><a href="../index.html">Home</a><a href="supervisor-overview.html">Dashboard</a><a href="detection-map.html">Map</a><a href="hotspot-heatmap.html">Hotspots</a><a href="task-queue.html">List</a><a class="active" href="cleaner-mobile-tasks.html">Phone</a><a href="cleaner-feedback.html">Q&amp;A</a></nav>
+    </header>
+    <section class="workspace grid-12 cleaner-mobile-stage" data-cleaner-task-detail>
+      <article class="phone-wrap span-12">
+        <div class="phone" aria-label="Cleaner phone prototype">
+          <div class="phone-status"><span>10:42</span><span>Team A</span></div>
+          <div class="dynamic-island"></div>
+          <div class="mobile-screen">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px"><p class="eyebrow" style="margin:0">Assigned task</p><a class="chip" href="cleaner-mobile-tasks.html">View cleanup tasks</a></div>
+            <h2 data-selected-location style="margin-bottom:8px">North Quad, near bench 4</h2>
+            <div class="mobile-card">
+              <div class="section-head"><span class="status s-high">Go first</span><span data-task-status="VAPE-042" data-default-status="assigned"></span></div>
+              <div class="evidence-thumb" style="width:100%;height:180px;margin-bottom:12px"><img class="evidence-img" data-selected-evidence src="../mpnjucyr-Screenshot-2026-05-27-at-05.11.26.png" alt="ML photo proof for assigned vape cleanup task"><span class="evidence-caption">match on site</span></div>
+              <p><strong data-selected-id>VAPE-042</strong> · likely disposable vape litter</p>
+              <p class="helper">Likely vape waste. Follow normal collection procedure, then update the job below.</p>
+            </div>
+            <div class="mobile-card">
+              <p class="eyebrow">Location guidance</p>
+              <p style="margin-bottom:6px"><strong data-task-guidance-title>Walk to North Quad and check the bench line nearest the library path.</strong></p>
+              <p class="helper" data-task-guidance-body>Look beside bench 4, just inside the paved edge. Evidence crop shown above should match the item shape.</p>
+            </div>
+            <div class="mobile-card">
+              <p class="eyebrow">Verification photo</p>
+              <div class="evidence-thumb" style="width:100%;height:86px;display:grid;place-items:center;color:var(--muted)">Add verification photo</div>
+            </div>
+            <div class="mobile-actions">
+              <button class="btn primary" data-set-status="collected" data-task-id="VAPE-042" data-href="mobile-collected.html">Collected</button>
+              <button class="btn" data-set-status="not found" data-task-id="VAPE-042" data-href="mobile-not-found.html">Not found</button>
+              <button class="btn danger" data-set-status="needs review" data-task-id="VAPE-042" data-href="mobile-review.html">Needs review</button>
+            </div>
+            <div class="confirmation" id="confirmation"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="../assets/uavape.js?v=plain-copy-4"></script>
+</body>
+</html>
